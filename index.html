@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3ea">
+  <meta name="description" content="收藏幼兒園日常與活動時光的線上相簿。">
+  <title>小日子相簿｜幼兒園活動照片</title>
+  <link rel="preconnect" href="https://drive.google.com">
+  <link rel="preconnect" href="https://lh3.googleusercontent.com">
+  <style>
+    :root{--paper:#f7f3ea;--ink:#293b32;--muted:#78847a;--green:#526c57;--orange:#da865e;--card:#fffdf8;--line:#e8e2d6}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans TC","PingFang TC",system-ui,sans-serif}
+    .wrap{width:min(1120px,calc(100% - 36px));margin:auto}.top{padding:26px 0;border-bottom:1px solid var(--line);font-size:13px;letter-spacing:.08em;color:var(--green)}
+    header{padding:70px 0 45px;max-width:740px}.eyebrow{color:var(--orange);font-size:13px;letter-spacing:.16em;font-weight:700}h1{font-family:"Noto Serif TC",serif;font-size:clamp(38px,7vw,68px);line-height:1.18;letter-spacing:.04em;margin:15px 0 18px;font-weight:600}.intro{font-size:16px;line-height:1.9;color:#68766d;max-width:580px}
+    .meta{display:flex;align-items:center;gap:12px;margin-top:27px;color:var(--muted);font-size:13px}.dot{width:8px;height:8px;background:#a8bd91;border-radius:50%}
+    .toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);flex-wrap:wrap}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);border-radius:99px;background:transparent;color:var(--green);padding:9px 16px;font:inherit;font-size:13px;cursor:pointer}.filter.active,.filter:hover{background:var(--green);color:white;border-color:var(--green)}.count{font-size:13px;color:var(--muted)}
+    .grid{padding:30px 0 70px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{background:var(--card);border-radius:7px;overflow:hidden;box-shadow:0 6px 24px #4037220b;transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px #40372215}.photo{display:block;aspect-ratio:4/3;background:linear-gradient(140deg,#d8dfcf,#f0dfc8);position:relative;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s}.card:hover img{transform:scale(1.035)}.photo .placeholder{position:absolute;inset:0;display:grid;place-items:center;color:#657362;font-size:13px}.caption{padding:15px 17px 17px}.caption h2{font-size:15px;font-weight:600;margin:0 0 6px}.caption p{font-size:12px;color:var(--muted);margin:0}.tag{display:inline-block;background:#f0eee4;color:#687b60;border-radius:99px;padding:4px 9px;margin-top:12px;font-size:11px}
+    .note{background:#eeeee4;border-radius:8px;padding:18px 20px;color:#69776b;font-size:13px;line-height:1.8;margin-bottom:50px}.note a,.source{color:var(--green);text-underline-offset:3px}footer{border-top:1px solid var(--line);padding:22px 0 35px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    @media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr);gap:13px}.wrap{width:calc(100% - 28px)}header{padding-top:50px}}@media(max-width:480px){.grid{grid-template-columns:1fr}.photo{aspect-ratio:5/3}.toolbar{align-items:flex-start}.count{padding:7px 0}}
+  </style>
+</head>
+<body>
+  <div class="top"><div class="wrap">幼兒園・生活紀錄</div></div>
+  <main class="wrap">
+    <header>
+      <div class="eyebrow">LITTLE MOMENTS, BIG MEMORIES</div>
+      <h1>小日子相簿</h1>
+      <p class="intro">把一起遊戲、探索和長大的日常，輕輕收進這本相簿。每一張照片，都是孩子們閃閃發亮的一天。</p>
+      <div class="meta"><span class="dot"></span><span>幼兒園活動照片</span><span>・</span><span>共 20 個片刻</span></div>
+    </header>
+    <section class="toolbar" aria-label="相片分類">
+      <div class="filters" id="filters"></div><div class="count" id="count"></div>
+    </section>
+    <section class="grid" id="gallery" aria-live="polite"></section>
+    <aside class="note">照片由原始 Google Drive 資料夾提供，網頁不另存照片。若圖片未顯示，請確認雲端硬碟中的照片已設為「知道連結的任何人皆可檢視」。<a href="https://drive.google.com/drive/folders/19dJFjIABUhTOClHigP5023OJBtr0IfqF?usp=sharing" target="_blank" rel="noopener">前往原始相簿資料夾 ↗</a></aside>
+  </main>
+  <footer class="wrap"><span>把日常，好好珍藏。</span><a class="source" href="https://drive.google.com/drive/folders/19dJFjIABUhTOClHigP5023OJBtr0IfqF?usp=sharing" target="_blank" rel="noopener">照片原始位置：Google Drive</a></footer>
+  <script>
+    const folder='19dJFjIABUhTOClHigP5023OJBtr0IfqF';
+    const items=[
+      ['pexels-8088225.jpg','遊戲與探索','在玩樂中發現新事物'],['pexels-8422105.jpg','遊戲與探索','一起動手、一起想像'],['pexels-8422128.jpg','遊戲與探索','小小好奇心正在發芽'],['pexels-8422129.jpg','遊戲與探索','每次嘗試都是新冒險'],['pexels-8422141.jpg','遊戲與探索','專注投入的可愛模樣'],['pexels-8422175.jpg','遊戲與探索','玩出自己的小宇宙'],['pexels-8422254.jpg','遊戲與探索','和朋友一起完成任務'],['pexels-8422255.jpg','遊戲與探索','笑聲裡的快樂時光'],['pexels-8422262.jpg','遊戲與探索','今天也有新發現'],['pexels-8535233.jpg','學習時光','認真觀察周圍的一切'],['pexels-8535234.jpg','學習時光','小手與大大的想法'],['pexels-8535568.jpg','學習時光','一步一步學會新本領'],['pexels-8612915.jpg','學習時光','分享彼此的創意'],['pexels-8612926.jpg','學習時光','安靜投入的片刻'],['pexels-8613087.jpg','學習時光','一起看見不同可能'],['pexels-8613153.jpg','學習時光','每天都比昨天更勇敢'],['pexels-10498532.jpg','戶外日常','到戶外感受陽光與微風'],['pexels-18830131.jpg','戶外日常','自在奔跑的好天氣'],['pexels-35573005.jpg','戶外日常','在自然裡留下腳印'],['pexels.jpeg','快樂合照','把今天的笑容收藏起來']
+    ];
+    const categories=['全部','遊戲與探索','學習時光','戶外日常','快樂合照'];let selected='全部';
+    const filters=document.querySelector('#filters'),gallery=document.querySelector('#gallery'),count=document.querySelector('#count');
+    function fileUrl(name){return `https://drive.google.com/uc?export=view&id=${encodeURIComponent(name)}`}
+    // Google Drive uses opaque file IDs, so filenames link to Drive previews until those IDs are supplied.
+    function driveSearch(name){return `https://drive.google.com/drive/folders/${folder}?usp=sharing`}
+    function renderFilters(){filters.innerHTML=categories.map(c=>`<button class="filter ${c===selected?'active':''}" type="button" data-category="${c}">${c}</button>`).join('')}
+    function render(){const visible=items.filter(x=>selected==='全部'||x[1]===selected);count.textContent=`${visible.length} 張照片`;gallery.innerHTML=visible.map(([name,category,description],i)=>`<article class="card"><a class="photo" href="${driveSearch(name)}" target="_blank" rel="noopener" aria-label="在 Google Drive 查看 ${name}"><span class="placeholder">開啟雲端原圖 ↗</span></a><div class="caption"><h2>${description}</h2><p>${name}</p><span class="tag">${category}</span></div></article>`).join('')}
+    filters.addEventListener('click',e=>{const btn=e.target.closest('button[data-category]');if(!btn)return;selected=btn.dataset.category;renderFilters();render()});renderFilters();render();
+  </script>
+</body>
+</html>

@@ -1,63 +1,48 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f3ea">
-  <meta name="description" content="收藏幼兒園日常與活動時光的線上相簿。">
-  <title>小日子相簿｜幼兒園活動照片</title>
-  <link rel="preconnect" href="https://drive.google.com">
-  <link rel="preconnect" href="https://lh3.googleusercontent.com">
-  <style>
-    :root{--paper:#f7f3ea;--ink:#293b32;--muted:#78847a;--green:#526c57;--orange:#da865e;--card:#fffdf8;--line:#e8e2d6}
-    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans TC","PingFang TC",system-ui,sans-serif}
-    .wrap{width:min(1120px,calc(100% - 36px));margin:auto}.top{padding:26px 0;border-bottom:1px solid var(--line);font-size:13px;letter-spacing:.08em;color:var(--green)}
-    header{padding:70px 0 45px;max-width:740px}.eyebrow{color:var(--orange);font-size:13px;letter-spacing:.16em;font-weight:700}h1{font-family:"Noto Serif TC",serif;font-size:clamp(38px,7vw,68px);line-height:1.18;letter-spacing:.04em;margin:15px 0 18px;font-weight:600}.intro{font-size:16px;line-height:1.9;color:#68766d;max-width:580px}
-    .meta{display:flex;align-items:center;gap:12px;margin-top:27px;color:var(--muted);font-size:13px}.dot{width:8px;height:8px;background:#a8bd91;border-radius:50%}
-    .toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);flex-wrap:wrap}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);border-radius:99px;background:transparent;color:var(--green);padding:9px 16px;font:inherit;font-size:13px;cursor:pointer}.filter.active,.filter:hover{background:var(--green);color:white;border-color:var(--green)}.count{font-size:13px;color:var(--muted)}
-    .grid{padding:30px 0 70px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{background:var(--card);border-radius:7px;overflow:hidden;box-shadow:0 6px 24px #4037220b;transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px #40372215}.photo{display:block;aspect-ratio:4/3;background:linear-gradient(140deg,#d8dfcf,#f0dfc8);position:relative;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s;position:relative;z-index:1}.card:hover img{transform:scale(1.035)}.photo .placeholder{position:absolute;inset:0;display:grid;place-items:center;color:#657362;font-size:13px}.caption{padding:15px 17px 17px}.caption h2{font-size:15px;font-weight:600;margin:0 0 6px}.caption p{font-size:12px;color:var(--muted);margin:0}.tag{display:inline-block;background:#f0eee4;color:#687b60;border-radius:99px;padding:4px 9px;margin-top:12px;font-size:11px}
-    .note{background:#eeeee4;border-radius:8px;padding:18px 20px;color:#69776b;font-size:13px;line-height:1.8;margin-bottom:50px}.note a,.source{color:var(--green);text-underline-offset:3px}footer{border-top:1px solid var(--line);padding:22px 0 35px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-    @media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr);gap:13px}.wrap{width:calc(100% - 28px)}header{padding-top:50px}}@media(max-width:480px){.grid{grid-template-columns:1fr}.photo{aspect-ratio:5/3}.toolbar{align-items:flex-start}.count{padding:7px 0}}
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>幼兒園・一起長大的日子</title>
+<style>
+:root{--ink:#273832;--muted:#69766d;--cream:#faf8f0;--paper:#fffdf8;--green:#527b62;--orange:#df855c;--line:#e9e3d6;--sage:#e6eee5}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.7}.topbar{position:sticky;top:0;z-index:5;background:#faf8f0ed;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}.top-inner{max-width:1180px;margin:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between}.brand{font-family:Georgia,serif;letter-spacing:.08em;font-weight:700}.brand small{display:block;font:11px sans-serif;color:var(--muted);letter-spacing:.18em}.nav{display:flex;gap:8px;flex-wrap:wrap}.nav a{font-size:13px;color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:99px}.nav a:hover{background:var(--sage)}.hero{max-width:1180px;margin:30px auto 64px;padding:60px 24px 52px;min-height:400px;display:grid;grid-template-columns:1fr .84fr;gap:45px;align-items:center;background:var(--sage);border-radius:26px;overflow:hidden;position:relative}.eyebrow{font-size:12px;letter-spacing:.24em;color:var(--green);font-weight:700}.hero h1{font-family:Georgia,"Noto Serif TC",serif;font-size:clamp(42px,6vw,76px);line-height:1.12;letter-spacing:.02em;margin:15px 0 18px}.hero p{color:#53665b;max-width:490px}.hero-image{width:100%;height:320px;object-fit:cover;border-radius:46% 46% 12px 12px;box-shadow:0 20px 50px #46614b24}.hero-meta{font-size:12px;color:var(--muted);margin-top:24px}.wrap{max-width:1180px;margin:auto;padding:0 24px 80px}.intro{display:flex;justify-content:space-between;align-items:end;margin:0 0 20px}.intro h2{font:32px Georgia,"Noto Serif TC",serif;margin:0}.intro p{color:var(--muted);font-size:14px;margin:0}.filterbar{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0 38px}.filterbar button{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:9px 15px;border-radius:99px;font:inherit;font-size:13px;cursor:pointer}.filterbar button.active,.filterbar button:hover{background:var(--green);border-color:var(--green);color:white}.album-section{margin:54px 0 72px;scroll-margin-top:90px}.section-head{display:flex;gap:18px;align-items:center;margin-bottom:20px}.section-num{font:italic 17px Georgia;color:var(--orange)}.section-head h2{font:27px Georgia,"Noto Serif TC",serif;margin:0}.section-head p{margin:2px 0 0;color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:var(--paper);border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-4px);box-shadow:0 14px 32px #263b2a12}.photo-link{display:block;height:270px;background:#e9e8de;overflow:hidden}.photo-link img{height:100%;width:100%;object-fit:cover;transition:transform .5s}.card:hover img{transform:scale(1.035)}.card-body{padding:16px 18px 18px}.tag{font-size:11px;letter-spacing:.08em;color:var(--green);font-weight:700}.card h3{font-size:17px;margin:5px 0 6px}.card p{font-size:13px;color:#66746b;margin:0 0 14px}.source{font-size:11px;color:#879087;text-decoration:none;border-bottom:1px solid #c9d0c9}.source:hover{color:var(--green)}.note{background:#f1eee3;border-radius:14px;padding:21px 25px;color:#687267;font-size:13px;margin-top:64px}.note strong{color:var(--ink)}footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:#8b9288;font-size:12px}.hidden{display:none!important}@media(max-width:800px){.hero{margin:18px 14px 44px;grid-template-columns:1fr;padding:36px 25px;gap:25px}.hero-image{height:260px}.top-inner{align-items:flex-start;gap:12px;flex-direction:column}.wrap{padding:0 16px 60px}.grid{grid-template-columns:repeat(2,1fr)}.photo-link{height:230px}}@media(max-width:540px){.grid{grid-template-columns:1fr}.photo-link{height:260px}.intro{align-items:flex-start;gap:8px;flex-direction:column}.section-head h2{font-size:23px}.nav{gap:2px}.nav a{padding:5px 8px}}
+</style>
 </head>
 <body>
-  <div class="top"><div class="wrap">幼兒園・生活紀錄</div></div>
-  <main class="wrap">
-    <header>
-      <div class="eyebrow">LITTLE MOMENTS, BIG MEMORIES</div>
-      <h1>小日子相簿</h1>
-      <p class="intro">把一起遊戲、探索和長大的日常，輕輕收進這本相簿。每一張照片，都是孩子們閃閃發亮的一天。</p>
-      <div class="meta"><span class="dot"></span><span>幼兒園活動照片</span><span>・</span><span>共 20 個片刻</span></div>
-    </header>
-    <section class="toolbar" aria-label="相片分類">
-      <div class="filters" id="filters"></div><div class="count" id="count"></div>
-    </section>
-    <section class="grid" id="gallery" aria-live="polite"></section>
-    <aside class="note">照片由原始 Google Drive 資料夾提供，網頁不另存照片。若圖片未顯示，請確認雲端硬碟中的照片已設為「知道連結的任何人皆可檢視」。<a href="https://drive.google.com/drive/folders/19dJFjIABUhTOClHigP5023OJBtr0IfqF?usp=sharing" target="_blank" rel="noopener">前往原始相簿資料夾 ↗</a></aside>
-  </main>
-  <footer class="wrap"><span>把日常，好好珍藏。</span><a class="source" href="https://drive.google.com/drive/folders/19dJFjIABUhTOClHigP5023OJBtr0IfqF?usp=sharing" target="_blank" rel="noopener">照片原始位置：Google Drive</a></footer>
-  <script>
-    const folder='19dJFjIABUhTOClHigP5023OJBtr0IfqF';
-    const items=[
-      ['pexels-8088225.jpg','遊戲與探索','在玩樂中發現新事物'],['pexels-8422105.jpg','遊戲與探索','一起動手、一起想像'],['pexels-8422128.jpg','遊戲與探索','小小好奇心正在發芽'],['pexels-8422129.jpg','音樂律動','跟著節奏拍拍手，讓音樂帶著身體一起動起來'],['pexels-8422141.jpg','遊戲與探索','專注投入的可愛模樣'],['pexels-8422175.jpg','遊戲與探索','玩出自己的小宇宙'],['pexels-8422254.jpg','遊戲與探索','和朋友一起完成任務'],['pexels-8422255.jpg','遊戲與探索','笑聲裡的快樂時光'],['pexels-8422262.jpg','遊戲與探索','今天也有新發現'],['pexels-8535233.jpg','學習時光','認真觀察周圍的一切'],['pexels-8535234.jpg','創作時光','小手忙著創作，和同伴一起把想像變成作品'],['pexels-8535568.jpg','學習時光','一步一步學會新本領'],['pexels-8612915.jpg','學習時光','分享彼此的創意'],['pexels-8612926.jpg','學習時光','安靜投入的片刻'],['pexels-8613087.jpg','學習時光','一起看見不同可能'],['pexels-8613153.jpg','學習時光','每天都比昨天更勇敢'],['pexels-10498532.jpg','戶外日常','到戶外感受陽光與微風'],['pexels-18830131.jpg','戶外日常','自在奔跑的好天氣'],['pexels-35573005.jpg','戶外日常','在自然裡留下腳印'],['pexels.jpeg','快樂合照','把今天的笑容收藏起來']
-    ];
-    const fileIds={
-      'pexels-8535234.jpg':'1eLkIIUh4swn2zB0vR9jrY4-M4p4vlgY-','pexels-8422129.jpg':'13hXkkPs-rqKDu7FC6KvMCH2INN7UOwp-','pexels-8612926.jpg':'1arjncK0Zzcw75jtUBA_R_Fd6h8Gc5ioI','pexels-8535568.jpg':'1d9jsrYqqBqgWeyEW89b0cLmcP2Nk228J','pexels-8535233.jpg':'1SbsG-wyrMu_xLnHuwA2GzJhD6VtmjXmm','pexels-18830131.jpg':'14VVryjvhloAcnVkCPO9rJ7-vZX5P_Oo0','pexels-8422105.jpg':'1avEn5kzsrMESpCdo2HEqpIgVCBxaR5uY','pexels-8422254.jpg':'1QluLLVutNKU0-lPVgcJP8N-Qr0OUnK5A','pexels-8422255.jpg':'1nLL0L6fFhVyjBkuA5bHhZVW1JfXy249I','pexels-8422141.jpg':'1KnhHch05nnmNCRq1WDEo6I0YWrvSzSvi','pexels-8613087.jpg':'13hpjvxAxKHB-N1Mb9i1T1A53DuM0-l1i','pexels-8422175.jpg':'1o1JDXj_9BIJwfdhaWEXcxGyfn4aY-0jq','pexels-8088225.jpg':'1QLxiYDv171sl4ymwpwwlvwibgs8MaAft','pexels-8422128.jpg':'1dyvmYMO77_UwDB1oHWsG63IJmEb3qFJ-','pexels-35573005.jpg':'1bSCFSOIYo9S838v16xo3Pgo-uhWh9hg9','pexels-8613153.jpg':'1CrMePXc6JrzPiZoRnozE971jGCUZ17Av','pexels.jpeg':'16V2ZsxI9f-ffm5KxmhCJlrdVsI6Sj3th','pexels-8612915.jpg':'16P3fQvA2RIITy2xVhez-pLjeO0QoXXFq','pexels-10498532.jpg':'1n5-vdrGCmckAILJjrIdAhW3oDunmjjx5','pexels-8422262.jpg':'1FrvvZAZ3LYzB2FyKLOsLgIKett82c9dy'
-    };
-    const categories=['全部','遊戲與探索','學習時光','創作時光','音樂律動','戶外日常','快樂合照'];
-    let selected='全部';
-    const filters=document.querySelector('#filters'),gallery=document.querySelector('#gallery'),count=document.querySelector('#count');
-    function fileUrl(name){return 'https://drive.google.com/thumbnail?id='+encodeURIComponent(fileIds[name])+'&sz=w1200'}
-    function driveView(name){return 'https://drive.google.com/file/d/'+encodeURIComponent(fileIds[name])+'/view?usp=sharing'}
-    function renderFilters(){filters.innerHTML=categories.map(function(c){return '<button class="filter '+(c===selected?'active':'')+'" type="button" data-category="'+c+'">'+c+'</button>'}).join('')}
-    function render(){const visible=items.filter(function(x){return selected==='全部'||x[1]===selected});count.textContent=visible.length+' 張照片';gallery.innerHTML=visible.map(function(item){const name=item[0],category=item[1],description=item[2];return '<article class="card"><a class="photo" href="'+driveView(name)+'" target="_blank" rel="noopener" aria-label="開啟 '+description+'"><img src="'+fileUrl(name)+'" alt="'+description+'" loading="lazy"><span class="placeholder" aria-hidden="true">照片載入中…</span></a><div class="caption"><h2>'+description+'</h2><p>'+name+'</p><span class="tag">'+category+'</span></div></article>'}).join('')}
-    gallery.addEventListener('load',function(e){if(e.target.matches('img'))e.target.nextElementSibling.style.display='none'},true);
-    gallery.addEventListener('error',function(e){if(e.target.matches('img')){e.target.nextElementSibling.textContent='無法載入，點此於 Drive 查看 ↗';e.target.nextElementSibling.style.background='linear-gradient(140deg,#d8dfcf,#f0dfc8)'}},true);
-    filters.addEventListener('click',function(e){const btn=e.target.closest('button[data-category]');if(!btn)return;selected=btn.dataset.category;renderFilters();render()});renderFilters();render();
-  </script>
-</body>
-</html>
-
-
-
-
+<header class="topbar"><div class="top-inner"><div class="brand">LITTLE DAYS<small>幼兒園生活相簿</small></div><nav class="nav"><a href="#construct">建構探索</a><a href="#together">一起遊戲</a><a href="#create">創作時光</a><a href="#move">音樂與律動</a><a href="#think">小小思考家</a></nav></div></header>
+<main>
+<section class="hero"><div><div class="eyebrow">OUR DAYS · OUR DISCOVERIES</div><h1>一起玩，<br>一起長大。</h1><p>從積木的高塔、黏土的形狀，到歌聲與球的飛躍，每一次嘗試都是孩子認識世界、表達自己，也學會和同伴相處的小小旅程。</p><div class="hero-meta">依活動性質整理　·　照片由原始網路圖片網址載入</div></div><img class="hero-image" src="https://images.pexels.com/photos/8088225/pexels-photo-8088225.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="孩子專注地堆疊彩色木積木"></section>
+<div class="wrap"><div class="intro"><div><div class="eyebrow">A GALLERY OF GROWING</div><h2>活動相簿</h2></div><p>點選分類，找到今天最喜歡的活動。</p></div>
+<div class="filterbar" role="group" aria-label="活動類型篩選"><button class="active" data-filter="all">全部照片</button><button data-filter="construct">建構探索</button><button data-filter="together">一起遊戲</button><button data-filter="create">創作時光</button><button data-filter="move">音樂與律動</button><button data-filter="think">小小思考家</button></div>
+<div id="sections"></div>
+<div class="note"><strong>關於照片與解說</strong><br>照片由公開的 Pexels 原始圖片網址直接載入，沒有下載至本專案。活動標題與說明依照片可見內容自動補述，作為相簿文字，不代表學校實際課程紀錄。點選「Pexels 原圖與來源」可開啟來源頁。</div></div>
+</main><footer>小小的日常，都是成長的大事。</footer>
+<script>
+const groups=[
+{id:'construct',n:'01',title:'建構探索',lead:'疊高、排列、試一試，讓想像變成看得見的作品。',items:[
+['8088225','女孩專注堆疊木積木','孩子觀察積木的形狀與平衡，一塊一塊試著搭高。在反覆嘗試中，練習手眼協調、空間感與專注力。','縱向積木'],
+['8612915','一起鋪出小火車路線','孩子沿著彎曲軌道推動小火車，觀察路線如何連接。遊戲裡藏著方向、順序與簡單因果的探索。','軌道遊戲'],
+['8612926','珠珠算盤與色彩配對','孩子在彩色算珠間移動珠子，感受數量、顏色與排列變化，也訓練手指小肌肉與視覺追蹤。','數感操作'],
+['8422105','搭配玩具一起想像','孩子們展示玩具並分享自己的玩法，從觀察同伴到輪流表達，讓探索延伸成有交流的遊戲。','探索分享'] ]},
+{id:'together',n:'02',title:'一起遊戲',lead:'有同伴加入，遊戲就多了輪流、協調與共同完成。',items:[
+['8422255','彩球與同伴合作遊戲','孩子圍在一起操作彩色球具，在移動、拿取與等待中練習輪流，也享受共同遊戲的樂趣。','合作遊戲'],
+['8422262','老師陪伴的地毯遊戲','大家圍坐在地毯上探索球與玩具，老師在旁陪伴引導。自在的互動讓孩子練習分享、觀察與一起收拾。','師生共玩'],
+['18830131','兩個人一起玩桌上玩具','孩子和同伴面對面操作桌上玩具，從輪流拿取到共同注視，練習溝通、等待和分享遊戲想法。','同伴互動'],
+['35573005','手牽手圍成歡樂小圈','孩子牽起彼此的手，在團體遊戲中感受節奏與同伴位置。一起行動，建立歸屬感與身體協調。','團體遊戲'] ]},
+{id:'create',n:'03',title:'創作時光',lead:'揉一揉、剪一剪、排一排，讓小手把想法做出來。',items:[
+['8422175','彩色黏土捏塑時光','孩子將黏土揉捏、搓圓並組合不同形狀，在自由創作中發展手指力量、想像力與色彩觀察。','黏土創作'],
+['8535234','故事角裡的音樂玩具','孩子與老師在佈置溫馨的角落探索小樂器與玩具，透過觸摸、聆聽與模仿開啟創作表達。','感官創作'],
+['8613087','剪貼紙張，練習小手功夫','孩子專心操作剪刀與色紙，練習手部控制與視覺追蹤。剪、折、貼的過程也讓作品慢慢成形。','美勞剪貼'],
+['10498532','桌邊拼組與材料探索','孩子在桌面上擺放小物件、試著拼組，透過觸摸和排列觀察材料的形狀，練習專注與精細動作。','桌上操作'] ]},
+{id:'move',n:'04',title:'音樂與律動',lead:'聽見節拍、跟著動作，把聲音與身體連在一起。',items:[
+['8422129','跟著節拍拍拍手','孩子們坐在一起拍手，感受同伴的節奏與團體的同步。拍拍手、停一停，也是在練習聆聽與動作控制。','節奏律動'],
+['8422141','音樂時間的動作模仿','孩子跟著音樂做出手勢與身體動作，觀察同伴並嘗試模仿，讓節奏感和自我表達一起長出來。','音樂律動'],
+['8613153','粉紅球拋接練習','孩子舉起雙手迎接大球，在拋、接與追視的過程中練習身體協調、平衡和大肌肉控制。','球類體能'] ]},
+{id:'think',n:'05',title:'小小思考家',lead:'從數數、分類到規律，孩子用手操作，也用腦袋找答案。',items:[
+['8535233','把彩球分一分、排一排','孩子依顏色將小球放進不同格子，練習觀察、分類與配對，也能在操作時自然接觸數量概念。','顏色分類'],
+['8535568','彩色珠珠的分類遊戲','孩子將彩珠依顏色或位置放入分類格，觀察相同與不同，在一次次移動中建立分類和比較的概念。','配對比較'] ]}
+];
+const base='https://images.pexels.com/photos/';
+const sections=document.getElementById('sections');
+for(const g of groups){const sec=document.createElement('section');sec.className='album-section';sec.id=g.id;sec.innerHTML=`<div class="section-head"><span class="section-num">${g.n}</span><div><h2>${g.title}</h2><p>${g.lead}</p></div></div><div class="grid"></div>`;const grid=sec.querySelector('.grid');for(const [id,title,desc,tag] of g.items){const url=`${base}${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1000`;const page=`https://www.pexels.com/photo/${id}/`;const card=document.createElement('article');card.className='card';card.dataset.category=g.id;card.innerHTML=`<a class="photo-link" href="${page}" target="_blank" rel="noopener"><img loading="lazy" src="${url}" alt="${title}" onerror="this.closest('.card').classList.add('image-error');this.style.opacity='.12'"></a><div class="card-body"><span class="tag">${tag}</span><h3>${title}</h3><p>${desc}</p><a class="source" href="${page}" target="_blank" rel="noopener">Pexels 原圖與來源 ↗</a></div>`;grid.appendChild(card)}sections.appendChild(sec)}
+document.querySelectorAll('.filterbar button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filterbar button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.album-section').forEach(s=>s.classList.toggle('hidden',btn.dataset.filter!=='all'&&s.id!==btn.dataset.filter))}));
+</script></body></html>
